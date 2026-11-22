@@ -2630,3 +2630,11 @@ body { padding-bottom: 88px; }
 .village-card:hover .village-card-art::before { transform: scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .village-card-art::before { transition: none; } .village-card:hover .village-card-art::before { transform: none; } }
 
+
+/* Trivia band + nav link */
+.site-nav a.nav-trivia { color: var(--gold); }
+.trivia-band { background: linear-gradient(135deg, var(--royal), var(--navy)); text-align: center; color: var(--ivory); }
+.trivia-band h2 { font-family: var(--heading); }
+.trivia-band h2 em { color: var(--gold); font-style: normal; }
+.trivia-intro { max-width: 620px; margin: 14px auto 28px; color: rgba(245,240,232,.85); }
+.trivia-band .btn-gold, .trivia-band .btn-gold:hover { color: var(--navy); }

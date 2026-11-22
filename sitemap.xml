@@ -79,4 +79,8 @@
     <image:image><image:loc>https://starpowercollective.com/images/shop/og-shower-tee.jpg</image:loc></image:image>
     <image:image><image:loc>https://starpowercollective.com/images/shop/music-is-the-shower-of-life-tee.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://starpowercollective.com/game/</loc>
+    <lastmod>2026-11-21</lastmod>
+  </url>
 </urlset>

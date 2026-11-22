@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StarPower Trivia Challenge | StarPower Collective</title>
+<meta name="description" content="Test your knowledge of Harlem history, soul, hip-hop and the StarPower crew. Play the StarPower Trivia Challenge, unlock a merch code, and share your score.">
+<meta name="theme-color" content="#11172c">
+<link rel="canonical" href="https://starpowercollective.com/game/">
+<meta property="og:title" content="StarPower Trivia Challenge">
+<meta property="og:description" content="Harlem history, soul, hip-hop and StarPower lore. How much do you really know?">
+<meta property="og:url" content="https://starpowercollective.com/game/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#11172c;--royal:#2b3990;--gold:#f5e400;--ivory:#f5f0e8;--charcoal:#1e2832;--good:#3ddc84;--bad:#ff5a5a;
+--heading:"Cormorant Garamond",Georgia,serif;--body:"Inter",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ivory);background:radial-gradient(ellipse at top,#1d2758 0%,var(--navy) 60%) fixed;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(245,240,232,.12)}
+.top a.brand{font-family:var(--heading);font-size:22px;font-weight:700;color:var(--ivory);text-decoration:none;letter-spacing:.5px}
+.top a.brand span{color:var(--gold)}
+.top a.back{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;text-decoration:none}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:var(--heading);font-size:clamp(38px,8vw,58px);line-height:1.02;margin:6px 0 14px}
+h1 em{color:var(--gold);font-style:normal}
+h2{font-family:var(--heading);font-size:30px;line-height:1.1;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+.lead{font-size:17px;color:rgba(245,240,232,.85);margin-bottom:22px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.cats span{font-size:12px;padding:6px 12px;border:1px solid rgba(245,240,232,.25);border-radius:99px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mode{background:rgba(255,255,255,.05);border:1px solid rgba(245,240,232,.18);border-radius:14px;padding:18px;text-align:left;color:var(--ivory);cursor:pointer;font:inherit;transition:.2s}
+.mode:hover,.mode:focus-visible{border-color:var(--gold);background:rgba(245,228,0,.07);outline:none}
+.mode b{display:block;font-family:var(--heading);font-size:26px;margin-bottom:4px}
+.mode small{color:rgba(245,240,232,.7);font-size:13px}
+.best{font-size:13px;color:rgba(245,240,232,.65)}
+.btn{display:inline-block;padding:14px 24px;font:700 12px var(--body);text-transform:uppercase;letter-spacing:1px;border-radius:4px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:.25s;text-align:center}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#fff}
+.btn-outline{background:transparent;border-color:#aaa;color:var(--ivory)}.btn-outline:hover{background:#fff;color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:10px;color:rgba(245,240,232,.75)}
+.hud b{color:var(--ivory)}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--gold);width:100%;transition:width .1s linear}
+.bar.low i{background:var(--bad)}
+.qcat{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.qtext{font-family:var(--heading);font-size:clamp(26px,5.5vw,34px);line-height:1.15;margin-bottom:22px}
+.answers{display:grid;gap:10px}
+.ans{font:600 16px var(--body);text-align:left;padding:16px 18px;border-radius:10px;border:1px solid rgba(245,240,232,.2);background:rgba(255,255,255,.04);color:var(--ivory);cursor:pointer;transition:.15s}
+.ans:hover:not(:disabled){border-color:var(--gold);background:rgba(245,228,0,.08)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:rgba(61,220,132,.16)}
+.ans.wrong{border-color:var(--bad);background:rgba(255,90,90,.14)}
+.fact{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:0 8px 8px 0;font-size:15px;display:none}
+.fact.on{display:block}
+.fact strong{display:block;margin-bottom:4px}
+.next{margin-top:18px;display:none}.next.on{display:inline-block}
+.streak{color:var(--gold);font-weight:700}
+/* results */
+.score-big{font-family:var(--heading);font-size:72px;line-height:1;color:var(--gold)}
+.rank{font-family:var(--heading);font-size:28px;margin:6px 0 4px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(245,240,232,.15);border-radius:14px;padding:20px;margin-top:20px}
+.card h3{font-family:var(--heading);font-size:24px;margin-bottom:6px}
+.card p{font-size:15px;color:rgba(245,240,232,.82);margin-bottom:12px}
+form{display:grid;gap:10px}
+input{font:16px var(--body);padding:13px 14px;border-radius:6px;border:1px solid rgba(245,240,232,.25);background:rgba(0,0,0,.25);color:var(--ivory)}
+input:focus{outline:2px solid var(--gold);border-color:transparent}
+.consent{font-size:12px;color:rgba(245,240,232,.6)}
+.msg{font-size:14px;margin-top:8px}
+.msg.err{color:var(--bad)}
+.code{display:none;margin-top:12px;padding:16px;border:2px dashed var(--gold);border-radius:10px;text-align:center}
+.code.on{display:block}
+.code b{font-family:var(--body);font-size:26px;letter-spacing:3px;color:var(--gold);display:block;margin:4px 0 10px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ctas a{padding:16px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(245,240,232,.15);text-decoration:none;color:var(--ivory);font-size:14px;transition:.2s}
+.ctas a:hover{border-color:var(--gold)}
+.ctas a b{display:block;font-family:var(--heading);font-size:20px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mute{background:none;border:1px solid rgba(245,240,232,.25);color:var(--ivory);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+.preview-note{font-size:12px;color:rgba(245,240,232,.55);margin-top:6px}
+footer{text-align:center;font-size:12px;color:rgba(245,240,232,.5);padding:24px 20px;border-top:1px solid rgba(245,240,232,.1)}
+@media(max-width:520px){.modes,.ctas{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://starpowercollective.com/">Star<span>Power</span></a>
+  <a class="back" href="https://starpowercollective.com/">&larr; Back to site</a>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="s-start" class="screen on" aria-labelledby="t-start">
+    <p class="kicker">StarPower Collective presents</p>
+    <h1 id="t-start">The StarPower <em>Trivia</em> Challenge</h1>
+    <p class="lead">Ten questions on Harlem, soul, hip-hop and the StarPower crew. Answer fast for bonus points. Get 7 or more right to unlock a StarPower merch code.</p>
+    <div class="cats"><span>Harlem History</span><span>Soul &amp; R&amp;B</span><span>Hip-Hop</span><span>StarPower Lore</span></div>
+    <div class="modes">
+      <button class="mode" data-mode="easy"><b>Easy</b><small>For the whole family. 20 seconds a question.</small></button>
+      <button class="mode" data-mode="hard"><b>Hard</b><small>For grown-folk music heads. 15 seconds a question.</small></button>
+    </div>
+    <p class="best" id="best"></p>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="s-play" class="screen" aria-live="polite">
+    <div class="hud">
+      <span>Question <b id="qn">1</b>/10</span>
+      <span id="streak"></span>
+      <span>Score <b id="sc">0</b></span>
+      <button class="mute" id="mute" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <p class="qcat" id="qcat"></p>
+    <p class="qtext" id="qtext"></p>
+    <div class="answers" id="answers"></div>
+    <div class="fact" id="fact"></div>
+    <button class="btn btn-gold next" id="next">Next question</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="s-end" class="screen">
+    <p class="kicker" id="end-mode"></p>
+    <div class="score-big" id="end-score"></div>
+    <p class="rank" id="end-rank"></p>
+    <p class="lead" id="end-line"></p>
+
+    <div class="card" id="lead-card">
+      <h3 id="lead-title">Save your score</h3>
+      <p id="lead-copy">Get your score on the StarPower board and get new interviews and trivia rounds by email.</p>
+      <form id="lead-form" novalidate>
+        <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+        <button class="btn btn-gold" type="submit" id="lead-btn">Save my score</button>
+        <p class="consent">We'll only email you about StarPower. Unsubscribe anytime. <a href="https://starpowercollective.com/privacy/">Privacy Policy</a></p>
+      </form>
+      <p class="msg" id="lead-msg" role="status"></p>
+      <div class="code" id="code-box">
+        <span>Your StarPower merch code</span>
+        <b id="code-text"></b>
+        <button class="btn btn-outline" id="copy-code" type="button">Copy code</button>
+        <a class="btn btn-gold" href="https://starpowercollective.com/#shop">Shop the tees</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-gold" id="again">Play again</button>
+      <button class="btn btn-outline" id="switch">Try the other mode</button>
+      <button class="btn btn-outline" id="share">Copy my score</button>
+    </div>
+    <p class="msg" id="share-msg" role="status"></p>
+
+    <div class="card">
+      <h3>Keep the music going</h3>
+      <div class="ctas">
+        <a href="https://starpowercollective.com/interviews/"><b>Watch interviews</b>Hear the stories behind the questions.</a>
+        <a href="https://starpowercollective.com/"><b>Listen live</b>Nu Soul Hwy Radio, all day.</a>
+        <a href="https://starpowercollective.com/#legacy"><b>Record your family's legacy</b>Free keepsake Legacy Recordings.</a>
+        <a href="https://starpowercollective.com/#be-a-guest"><b>Be a guest</b>Tell your story on StarPower.</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; StarPower Collective &middot; Music is the shower of Life! &middot; Site by Moor Graphix</footer>
+
+<script>
+/* ========== SETTINGS: edit these ========== */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/starpower.collective@gmail.com"; // sends to Gmail. After activating, swap the email for the random alias FormSubmit gives you
+const MERCH_CODE = "STARPOWER10";                       // create this discount in Shopify first
+const UNLOCK_AT = 7;                                     // correct answers needed for the code
+const PER_ROUND = 10;
+
+/* ========== QUESTION BANK ==========
+   Add questions anytime: {lvl:"easy"|"hard", cat, q, a:[correct, wrong, wrong, wrong], f:"fun fact"}
+   The first answer is always the correct one. The game shuffles them. */
+const BANK = [
+// ---- EASY ----
+{lvl:"easy",cat:"Harlem History",q:"Which Harlem theater is famous for its Amateur Night?",a:["The Apollo Theater","Radio City Music Hall","The Beacon Theatre","Carnegie Hall"],f:"Amateur Night at the Apollo started in 1934 and helped launch many careers."},
+{lvl:"easy",cat:"Harlem History",q:"Which street is Harlem's main strip and home to the Apollo?",a:["125th Street","42nd Street","Canal Street","Wall Street"],f:"125th Street is also called Martin Luther King Jr. Boulevard."},
+{lvl:"easy",cat:"Harlem History",q:"In which decade did the Harlem Renaissance take off?",a:["The 1920s","The 1880s","The 1950s","The 1970s"],f:"Writers, musicians and artists made Harlem a center of Black culture in the 1920s and '30s."},
+{lvl:"easy",cat:"Harlem History",q:"Which poet asked, \"What happens to a dream deferred?\"",a:["Langston Hughes","Robert Frost","Walt Whitman","Edgar Allan Poe"],f:"Langston Hughes was one of the leading voices of the Harlem Renaissance."},
+{lvl:"easy",cat:"Harlem History",q:"Which Harlem restaurant, opened by Sylvia Woods, is known as the Queen of Soul Food?",a:["Sylvia's","Katz's","Delmonico's","Junior's"],f:"Sylvia's has served soul food on Lenox Avenue since 1962."},
+{lvl:"easy",cat:"Harlem History",q:"What is the name of Harlem's legendary streetball court?",a:["Rucker Park","Madison Square Garden","Central Park Courts","The Cage at Coney"],f:"NBA stars and playground legends have both made their names at Rucker Park."},
+{lvl:"easy",cat:"Soul & R&B",q:"Who is known as the Queen of Soul?",a:["Aretha Franklin","Diana Ross","Gladys Knight","Patti LaBelle"],f:"Aretha recorded her signature hit \"Respect\" in 1967."},
+{lvl:"easy",cat:"Soul & R&B",q:"Who is known as the Godfather of Soul?",a:["James Brown","Ray Charles","Sam Cooke","Al Green"],f:"James Brown's rhythms became some of the most sampled sounds in hip-hop."},
+{lvl:"easy",cat:"Soul & R&B",q:"Motown Records was founded in which city?",a:["Detroit","Memphis","Chicago","Philadelphia"],f:"Detroit's nickname, Motor Town, gave Motown its name."},
+{lvl:"easy",cat:"Soul & R&B",q:"Who created and hosted Soul Train?",a:["Don Cornelius","Dick Clark","Arsenio Hall","Ed Sullivan"],f:"Soul Train ran for about 35 years and made the Soul Train Line famous."},
+{lvl:"easy",cat:"Soul & R&B",q:"Who recorded the 1971 album What's Going On?",a:["Marvin Gaye","Stevie Wonder","Smokey Robinson","Otis Redding"],f:"Marvin Gaye fought Motown to release it. It became one of the most celebrated albums ever."},
+{lvl:"easy",cat:"Soul & R&B",q:"Which record label made the Jackson 5 stars?",a:["Motown","Def Jam","Atlantic","Stax"],f:"Their first four Motown singles all went to number one."},
+{lvl:"easy",cat:"Hip-Hop",q:"In which New York City borough was hip-hop born?",a:["The Bronx","Manhattan","Staten Island","Queens"],f:"DJ Kool Herc's 1973 back-to-school party in the Bronx is often called the birth of hip-hop."},
+{lvl:"easy",cat:"Hip-Hop",q:"Who recorded \"Rapper's Delight\" in 1979?",a:["The Sugarhill Gang","Run-DMC","Grandmaster Flash","LL Cool J"],f:"It was the first rap single to become a Top 40 hit in the U.S."},
+{lvl:"easy",cat:"StarPower Lore",q:"What is the name of StarPower's radio stream?",a:["Nu Soul Hwy Radio","Harlem Hot 97","Soul Train Radio","Uptown FM"],f:"Nu Soul Hwy Radio plays all day on the StarPower site."},
+{lvl:"easy",cat:"StarPower Lore",q:"Finish the StarPower motto: \"Music is the ___ of Life!\"",a:["shower","soundtrack","heartbeat","rhythm"],f:"\"Music is the shower of Life!\" It's on StarPower merch too."},
+{lvl:"easy",cat:"StarPower Lore",q:"How many founding members started StarPower Collective?",a:["Five","Two","Three","Seven"],f:"The Founding Five: Derek B., Dano B., Ron J., Sid W. and Keith H."},
+{lvl:"easy",cat:"StarPower Lore",q:"Which StarPower founder is known as \"Da Creator\"?",a:["Sid W.","Derek B.","Ron J.","Dano B."],f:"Sid handles StarPower's logos, websites and video editing."},
+{lvl:"easy",cat:"StarPower Lore",q:"What are StarPower's free keepsake interviews for families called?",a:["Legacy Recordings","Family Mixtapes","Story Tapes","Memory Lanes"],f:"Every family has a story worth saving. Book a Legacy Recording on the StarPower site."},
+{lvl:"easy",cat:"StarPower Lore",q:"The StarPower crew came up in which Harlem neighborhood?",a:["Da Hill","The Valley","The Heights","Downtown"],f:"Da Hill made the crew who they are."},
+// ---- HARD ----
+{lvl:"hard",cat:"Harlem History",q:"Which teenager won Apollo Amateur Night in 1934 and became the First Lady of Song?",a:["Ella Fitzgerald","Billie Holiday","Sarah Vaughan","Lena Horne"],f:"Ella planned to dance that night but changed her mind and sang instead."},
+{lvl:"hard",cat:"Harlem History",q:"Who wrote the Duke Ellington theme \"Take the 'A' Train\"?",a:["Billy Strayhorn","Duke Ellington","Count Basie","Cab Calloway"],f:"Strayhorn wrote it in 1939, based on directions to Harlem by subway."},
+{lvl:"hard",cat:"Harlem History",q:"Which Harlem ballroom was famous for the Lindy Hop?",a:["The Savoy Ballroom","The Roseland","The Palladium","The Audubon"],f:"The Savoy covered a full block of Lenox Avenue and was nicknamed the Home of Happy Feet."},
+{lvl:"hard",cat:"Harlem History",q:"Duke Ellington's orchestra was the house band at which Harlem club in the late 1920s?",a:["The Cotton Club","The Blue Note","Minton's Playhouse","Smalls Paradise"],f:"Radio broadcasts from the Cotton Club made Ellington famous nationwide."},
+{lvl:"hard",cat:"Harlem History",q:"The Schomburg Center for Research in Black Culture is named for which collector?",a:["Arturo Alfonso Schomburg","W.E.B. Du Bois","Marcus Garvey","Zora Neale Hurston"],f:"Schomburg was an Afro-Puerto Rican scholar whose collection is now part of the New York Public Library."},
+{lvl:"hard",cat:"Harlem History",q:"Adam Clayton Powell Jr. was a congressman and pastor of which Harlem church?",a:["Abyssinian Baptist Church","Riverside Church","St. Philip's Church","Canaan Baptist Church"],f:"In 1944 he became the first Black congressman elected from New York."},
+{lvl:"hard",cat:"Harlem History",q:"What do Apollo Amateur Night performers rub for good luck?",a:["The Tree of Hope","A gold microphone","A lucky horseshoe","The stage curtain"],f:"The stump comes from an elm tree that once stood near the Lafayette Theatre on Seventh Avenue."},
+{lvl:"hard",cat:"Soul & R&B",q:"Who founded Motown Records?",a:["Berry Gordy","Quincy Jones","Clive Davis","Ahmet Ertegun"],f:"Berry Gordy started Motown in 1959 with an $800 family loan."},
+{lvl:"hard",cat:"Soul & R&B",q:"Which Memphis label was home to Otis Redding?",a:["Stax Records","Chess Records","Motown","Philadelphia International"],f:"Stax gave soul music its raw Southern sound."},
+{lvl:"hard",cat:"Soul & R&B",q:"Who wrote and first recorded \"Respect\"?",a:["Otis Redding","Sam Cooke","Wilson Pickett","Ray Charles"],f:"Otis released it in 1965. Aretha's 1967 version added \"R-E-S-P-E-C-T.\""},
+{lvl:"hard",cat:"Soul & R&B",q:"Who recorded \"The Revolution Will Not Be Televised\"?",a:["Gil Scott-Heron","The Last Poets","Curtis Mayfield","Bill Withers"],f:"Many people call Gil Scott-Heron a godfather of rap."},
+{lvl:"hard",cat:"Soul & R&B",q:"Curtis Mayfield scored which 1972 film?",a:["Super Fly","Shaft","Cleopatra Jones","Black Caesar"],f:"The Super Fly soundtrack went to No. 1 on the Billboard album chart."},
+{lvl:"hard",cat:"Hip-Hop",q:"DJ Kool Herc's famous 1973 party was at what address?",a:["1520 Sedgwick Avenue","2000 Grand Concourse","125 Lenox Avenue","1 Fordham Road"],f:"The building was later recognized for its place in hip-hop history."},
+{lvl:"hard",cat:"Hip-Hop",q:"Harlem's Kurtis Blow scored one of rap's first gold singles with which song?",a:["The Breaks","Planet Rock","The Message","Sucker MCs"],f:"Kurtis Blow was also the first rapper signed to a major label."},
+{lvl:"hard",cat:"Hip-Hop",q:"Which Hollis, Queens group had the first rap album certified gold?",a:["Run-DMC","Whodini","The Fat Boys","Eric B. & Rakim"],f:"Their 1984 debut album went gold. Raising Hell later went multi-platinum."},
+{lvl:"hard",cat:"Hip-Hop",q:"Which was the first hip-hop album to win the Grammy for Album of the Year?",a:["The Miseducation of Lauryn Hill","Speakerboxxx/The Love Below","The Chronic","Illmatic"],f:"Lauryn Hill won five Grammys that night in 1999."},
+{lvl:"hard",cat:"Hip-Hop",q:"Harlem's Big L was a member of which crew?",a:["D.I.T.C. (Diggin' in the Crates)","Wu-Tang Clan","Native Tongues","Boot Camp Clik"],f:"Big L came out of 139th and Lenox, an area known as \"the Danger Zone.\""},
+{lvl:"hard",cat:"Hip-Hop",q:"What is the name of the Harlem crew led by Cam'ron?",a:["The Diplomats (Dipset)","G-Unit","Ruff Ryders","The Lox"],f:"Dipset's purple-and-pink Harlem style shaped mid-2000s hip-hop fashion."},
+{lvl:"hard",cat:"Hip-Hop",q:"A$AP Rocky came up with which Harlem collective?",a:["A$AP Mob","Odd Future","Pro Era","Flatbush Zombies"],f:"A$AP Mob mixed Harlem style with sounds from all over the country."},
+{lvl:"hard",cat:"StarPower Lore",q:"Who came up with the original idea for StarPower?",a:["Derek B.","Sid W.","Ron J.","Keith H."],f:"The Founding Five then built StarPower together, as equals."},
+{lvl:"hard",cat:"StarPower Lore",q:"Which two StarPower founders are brothers?",a:["Derek B. and Dano B.","Sid W. and Ron J.","Ron J. and Keith H.","Dano B. and Sid W."],f:"Family has been at the center of StarPower from day one."},
+{lvl:"hard",cat:"StarPower Lore",q:"What is Ron J.'s StarPower name?",a:["Dast-One","SuperStar","Power","KV"],f:"Ron also produces HarlemWorld Radio."},
+{lvl:"hard",cat:"StarPower Lore",q:"Dano B. is known on StarPower as...",a:["SuperStar","Power","Da Creator","Dast-One"],f:"Derek B. goes by \"Power.\""},
+{lvl:"hard",cat:"StarPower Lore",q:"Keith Herring, StarPower's producer and photographer, goes by...",a:["KV","KH-1","Shutter","Kingpin"],f:"Keith is the fifth founding member and also comes from Da Hill."}
+];
+
+/* ========== GAME ========== */
+const $ = id => document.getElementById(id);
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+let mode="easy", round=[], i=0, score=0, correct=0, streak=0, timer=null, tLeft=0, tMax=20, muted=store.get("sp_mute")==="1", actx=null;
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function renderBest(){const e=store.get("sp_best_easy"),h=store.get("sp_best_hard");$("best").textContent=(e||h)?`Your best: Easy ${e||"–"} · Hard ${h||"–"}`:""}
+function setMute(){$("mute").textContent=muted?"Sound off":"Sound on";$("mute").setAttribute("aria-pressed",muted)}
+
+function tone(freqs){ if(muted) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); freqs.forEach((f,n)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,actx.currentTime+n*.09);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+n*.09+.25);o.connect(g).connect(actx.destination);o.start(actx.currentTime+n*.09);o.stop(actx.currentTime+n*.09+.26)}) }catch(e){} }
+
+function start(m){
+  mode=m; tMax=m==="easy"?20:15;
+  const main=shuffle(BANK.filter(q=>q.lvl===m));
+  // always include 2 StarPower Lore questions so every round teaches the brand
+  const lore=main.filter(q=>q.cat==="StarPower Lore").slice(0,2);
+  const rest=main.filter(q=>!lore.includes(q)).slice(0,PER_ROUND-lore.length);
+  round=shuffle(lore.concat(rest));
+  i=0;score=0;correct=0;streak=0;
+  show("s-play"); ask();
+}
+
+function ask(){
+  const q=round[i];
+  $("qn").textContent=i+1; $("sc").textContent=score;
+  $("streak").textContent=streak>=2?`🔥 ${streak} in a row`:""; $("streak").className="streak";
+  $("qcat").textContent=q.cat; $("qtext").textContent=q.q;
+  $("fact").className="fact"; $("next").className="btn btn-gold next";
+  const box=$("answers"); box.innerHTML="";
+  shuffle(q.a.map((t,n)=>({t,ok:n===0}))).forEach(o=>{
+    const b=document.createElement("button"); b.className="ans"; b.textContent=o.t; b.dataset.ok=o.ok;
+    b.onclick=()=>pick(b); box.appendChild(b);
+  });
+  tLeft=tMax; drawBar(); clearInterval(timer);
+  timer=setInterval(()=>{tLeft-=.1; drawBar(); if(tLeft<=0){clearInterval(timer);pick(null)}},100);
+}
+function drawBar(){const p=Math.max(0,tLeft/tMax*100);$("bar").firstElementChild.style.width=p+"%";$("bar").classList.toggle("low",tLeft<5)}
+
+function pick(btn){
+  clearInterval(timer);
+  const btns=[...document.querySelectorAll(".ans")]; btns.forEach(b=>{b.disabled=true;if(b.dataset.ok==="true")b.classList.add("right")});
+  const ok=btn&&btn.dataset.ok==="true"; const q=round[i];
+  let head;
+  if(ok){ correct++; streak++; const pts=100+Math.round(tLeft)*5+(streak>=3?50:0); score+=pts; head=`Right! +${pts}`; tone([523,659,784]); }
+  else { if(btn)btn.classList.add("wrong"); streak=0; head=btn?`Not quite. It's ${q.a[0]}.`:`Time's up! It's ${q.a[0]}.`; tone([311,233]); }
+  $("sc").textContent=score;
+  $("fact").innerHTML=`<strong></strong><span></span>`; $("fact").querySelector("strong").textContent=head; $("fact").querySelector("span").textContent=q.f;
+  $("fact").className="fact on";
+  $("next").textContent=i===round.length-1?"See my score":"Next question";
+  $("next").className="btn btn-gold next on"; $("next").focus();
+}
+$("next").onclick=()=>{ i++; if(i<round.length) ask(); else end(); };
+
+function end(){
+  show("s-end");
+  const k="sp_best_"+mode, prev=+store.get(k)||0; if(score>prev) store.set(k,score);
+  $("end-mode").textContent=(mode==="easy"?"Easy":"Hard")+` mode · ${correct}/${round.length} correct`+(score>prev&&prev?" · New personal best!":"");
+  $("end-score").textContent=score;
+  const r = correct>=9?["StarPower Legend","You know Harlem and the music. The crew would want you on the show."]
+          : correct>=7?["Uptown Certified","Strong showing. You know your history."]
+          : correct>=4?["Rising Star","A good start. The interviews will fill in the rest."]
+          : ["New to the Hill","Everybody starts somewhere. Play again and see how much you pick up."];
+  $("end-rank").textContent=r[0]; $("end-line").textContent=r[1];
+  const unlocked=correct>=UNLOCK_AT;
+  $("lead-title").textContent=unlocked?"You unlocked a merch code!":"Save your score";
+  $("lead-copy").textContent=unlocked?"Enter your name and email to reveal your StarPower merch code. You'll also get new interviews and trivia rounds by email."
+                                     :`Save your score and get new trivia rounds by email. Get ${UNLOCK_AT}+ right next time to unlock a merch code.`;
+  $("lead-btn").textContent=unlocked?"Reveal my code":"Save my score";
+  $("lead-form").style.display=""; $("lead-msg").textContent=""; $("lead-msg").className="msg"; $("code-box").className="code"; $("share-msg").textContent="";
+}
+
+$("lead-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target, name=f.name.value.trim(), email=f.email.value.trim(), msg=$("lead-msg");
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){msg.className="msg err";msg.textContent="Please enter your first name and a valid email.";return}
+  const unlocked=correct>=UNLOCK_AT; $("lead-btn").disabled=true; msg.className="msg"; msg.textContent="Saving…";
+  const live=/starpowercollective\.com$/.test(location.hostname);
+  let ok=false;
+  if(live){
+    try{
+      const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+        body:JSON.stringify({name,email,score,correct:`${correct}/${round.length}`,mode,code_unlocked:unlocked?"yes":"no",source:"StarPower Trivia",_subject:"Trivia Signup: StarPower Collective",_template:"table",_captcha:"false"})});
+      ok=res.ok;
+    }catch(err){ok=false}
+  }
+  $("lead-btn").disabled=false;
+  if(live&&!ok){msg.className="msg err";msg.textContent="That didn't go through. Check your connection and try again.";return}
+  f.style.display="none";
+  msg.textContent=live?`Thanks, ${name}! Your score is saved.`:`Preview mode: nothing was sent. On starpowercollective.com this saves ${name}'s score to the StarPower list.`;
+  if(unlocked){$("code-text").textContent=MERCH_CODE;$("code-box").className="code on"}
+});
+
+async function copy(text,el,done){try{await navigator.clipboard.writeText(text);el.textContent=done}catch(e){el.textContent="Copy this: "+text}}
+$("copy-code").onclick=()=>copy(MERCH_CODE,$("lead-msg"),"Code copied. Use it at checkout.");
+$("share").onclick=()=>copy(`I scored ${score} (${correct}/${round.length}) on the StarPower Trivia Challenge (${mode} mode). Think you know Harlem, soul and hip-hop? https://starpowercollective.com/game/`,$("share-msg"),"Score copied. Paste it in a post or text.");
+$("again").onclick=()=>start(mode);
+$("switch").onclick=()=>start(mode==="easy"?"hard":"easy");
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.mode));
+$("mute").onclick=()=>{muted=!muted;store.set("sp_mute",muted?"1":"0");setMute()};
+document.addEventListener("keydown",e=>{ if(!$("s-play").classList.contains("on"))return; const n=+e.key; const btns=document.querySelectorAll(".ans"); if(n>=1&&n<=4&&btns[n-1]&&!btns[n-1].disabled) pick(btns[n-1]); });
+renderBest(); setMute();
+</script>
+</body>
+</html>
