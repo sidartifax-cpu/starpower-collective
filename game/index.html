@@ -12,7 +12,10 @@
 <meta property="og:url" content="https://starpowercollective.com/game/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/images/starp.png">
+<link rel="apple-touch-icon" href="/images/starp.png">
+<link rel="stylesheet" href="/css/style.css">
 <style>
 :root{--navy:#11172c;--royal:#2b3990;--gold:#f5e400;--ivory:#f5f0e8;--charcoal:#1e2832;--good:#3ddc84;--bad:#ff5a5a;
 --heading:"Cormorant Garamond",Georgia,serif;--body:"Inter",Arial,sans-serif}
@@ -20,11 +23,9 @@
 html,body{min-height:100%}
 body{font-family:var(--body);color:var(--ivory);background:radial-gradient(ellipse at top,#1d2758 0%,var(--navy) 60%) fixed;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(245,240,232,.12)}
-.top a.brand{font-family:var(--heading);font-size:22px;font-weight:700;color:var(--ivory);text-decoration:none;letter-spacing:.5px}
-.top a.brand span{color:var(--gold)}
-.top a.back{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;text-decoration:none}
-main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+main.game-main{max-width:680px;margin:0 auto;padding:160px 20px 60px}
+@media(max-width:900px){main.game-main{padding-top:110px}}
+.site-header{background:rgba(17,23,44,.96)}
 .screen{display:none}.screen.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-family:var(--heading);font-size:clamp(38px,8vw,58px);line-height:1.02;margin:6px 0 14px}
@@ -85,18 +86,32 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .mute{background:none;border:1px solid rgba(245,240,232,.25);color:var(--ivory);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
 .preview-note{font-size:12px;color:rgba(245,240,232,.55);margin-top:6px}
-footer{text-align:center;font-size:12px;color:rgba(245,240,232,.5);padding:24px 20px;border-top:1px solid rgba(245,240,232,.1)}
 @media(max-width:520px){.modes,.ctas{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="https://starpowercollective.com/">Star<span>Power</span></a>
-  <a class="back" href="https://starpowercollective.com/">&larr; Back to site</a>
-</header>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="The StarPower Collective home">
+      <img src="/images/star-power-logo.png" alt="StarPower Collective Logo" class="brand-logo">
+      <span>THE STARPOWER <small>COLLECTIVE</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#story">Our Story</a>
+      <a href="/#founders">Founders</a>
+      <a href="/#shows">The Network</a>
+      <a href="/#be-a-guest">Be a Guest</a>
+      <a href="/interviews/">Interviews</a>
+      <a href="/#village">Story Tools</a>
+      <a href="/#legacy">Legacy</a>
+      <a href="/#shop">Shop</a>
+      <a href="/game/" class="nav-trivia" aria-current="page">Play Trivia</a>
+    </nav>
+    <button class="listen-live" type="button" data-radio-play>Listen Live</button>
+  </header>
 
-<main>
+<main class="game-main">
   <!-- START -->
   <section id="s-start" class="screen on" aria-labelledby="t-start">
     <p class="kicker">StarPower Collective presents</p>
@@ -170,7 +185,63 @@ footer{text-align:center;font-size:12px;color:rgba(245,240,232,.5);padding:24px 
   </section>
 </main>
 
-<footer>&copy; StarPower Collective &middot; Music is the shower of Life! &middot; Site by Moor Graphix</footer>
+<footer class="footer">
+    <a class="footer-logo" href="/" aria-label="StarPower Collective home">
+      <img src="/images/starpower-logo-footer.png" alt="The StarPower Collective logo" width="480" height="264" loading="lazy">
+    </a>
+    <p>Music is the shower of Life!</p>
+    <small>© <span id="year"></span> StarPower Collective.</small>
+    <p class="founders-footer">Founded by the Founding Five: Power · SuperStar · Dast-One · Da Creator · KV</p>
+    <p class="footer-contact">Contact us: <a href="mailto:starpower.collective@gmail.com">starpower.collective@gmail.com</a> · <a href="tel:+16784660560">(678) 466-0560</a></p>
+    <div class="share" data-share-label="Share this page"></div>
+    <p class="footer-social">Follow us:
+      <a href="https://www.youtube.com/@StarPowerCollective" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://www.instagram.com/starpower.collective_inc/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.facebook.com/starpower.collective" target="_blank" rel="noopener">Facebook</a>
+    </p>
+    <p class="footer-legal"><a href="/privacy/">Privacy Policy</a></p>
+    <p class="footer-credit">Site designed and powered by <a href="https://moorgraphix.com" target="_blank" rel="noopener">Moor Graphix</a></p>
+  </footer>
+  <aside class="np-bar" id="np-bar" aria-label="Nu Soul Hwy Radio player">
+    <div class="np-panel" id="np-panel" hidden>
+      <p class="np-panel-label">Up next</p>
+      <p class="np-next">Loading…</p>
+      <p class="np-panel-label">Recently played</p>
+      <ol class="np-history"></ol>
+      <a class="np-direct" href="https://streamer.radio.co/s8dd253f7b/listen" target="_blank" rel="noopener">Open the stream in a new tab</a>
+    </div>
+    <div class="np-main">
+      <button class="np-play" type="button" aria-pressed="false" aria-label="Play Nu Soul Hwy Radio">
+        <svg class="np-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="np-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <img class="np-art" src="/images/star-power-logo.png" alt="Nu Soul Hwy Radio logo" width="56" height="56">
+      <div class="np-info">
+        <p class="np-meta"><span class="np-badge">On Rotation</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p class="np-title">Nu Soul Hwy Radio</p>
+        <p class="np-sub">Loading what's playing…</p>
+      </div>
+      <label class="np-vol-wrap"><span class="sr-only">Volume</span>
+        <input class="np-volume" type="range" min="0" max="1" step="0.05" value="0.9">
+      </label>
+      <button class="np-toggle" type="button" aria-expanded="false" aria-controls="np-panel">Up next</button>
+    </div>
+    <p class="np-status sr-only" aria-live="polite"></p>
+  </aside>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    (() => {
+      const b = document.querySelector(".menu-toggle"), n = document.querySelector(".site-nav");
+      if (!b || !n) return;
+      b.addEventListener("click", () => {
+        const open = n.classList.toggle("open");
+        b.setAttribute("aria-expanded", String(open));
+        b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+    })();
+  </script>
+  <script src="/js/radio-player.js" defer></script>
+  <script src="/js/site-extras.js" defer></script>
 
 <script>
 /* ========== SETTINGS: edit these ========== */
