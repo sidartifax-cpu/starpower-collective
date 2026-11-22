@@ -144,9 +144,9 @@ footer{text-align:center;font-size:12px;color:rgba(245,240,232,.5);padding:24px 
       </form>
       <p class="msg" id="lead-msg" role="status"></p>
       <div class="code" id="code-box">
-        <span>Your StarPower merch code</span>
-        <b id="code-text"></b>
-        <button class="btn btn-outline" id="copy-code" type="button">Copy code</button>
+        <span>Check your inbox</span>
+        <b>10% OFF</b>
+        <p id="code-note">Your one-time StarPower merch code is on its way from starpower.collective@gmail.com. It's good for 7 days. Check spam or Promotions if you don't see it.</p>
         <a class="btn btn-gold" href="https://starpowercollective.com/#shop">Shop the tees</a>
       </div>
     </div>
@@ -174,8 +174,8 @@ footer{text-align:center;font-size:12px;color:rgba(245,240,232,.5);padding:24px 
 
 <script>
 /* ========== SETTINGS: edit these ========== */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/starpower.collective@gmail.com"; // sends to Gmail. After activating, swap the email for the random alias FormSubmit gives you
-const MERCH_CODE = "STARPOWER10";                       // create this discount in Shopify first
+const FORM_ENDPOINT = "https://hook.us2.make.com/e6fl2u0lscflmbq2vthtswvca1h37jgv"; // Make.com: logs signup, creates a one-time Shopify code for winners, emails it from the StarPower Gmail
+// Winner codes are unique, one-time, 10% off, good for 7 days. Make.com creates them in Shopify and emails them. Nothing secret lives in this page.
 const UNLOCK_AT = 7;                                     // correct answers needed for the code
 const PER_ROUND = 10;
 
@@ -296,10 +296,10 @@ function end(){
           : ["New to the Hill","Everybody starts somewhere. Play again and see how much you pick up."];
   $("end-rank").textContent=r[0]; $("end-line").textContent=r[1];
   const unlocked=correct>=UNLOCK_AT;
-  $("lead-title").textContent=unlocked?"You unlocked a merch code!":"Save your score";
-  $("lead-copy").textContent=unlocked?"Enter your name and email to reveal your StarPower merch code. You'll also get new interviews and trivia rounds by email."
+  $("lead-title").textContent=unlocked?"You won 10% off StarPower merch!":"Save your score";
+  $("lead-copy").textContent=unlocked?"Enter your name and email and we'll send you a one-time 10% off code, good for 7 days. You'll also get new interviews and trivia rounds by email."
                                      :`Save your score and get new trivia rounds by email. Get ${UNLOCK_AT}+ right next time to unlock a merch code.`;
-  $("lead-btn").textContent=unlocked?"Reveal my code":"Save my score";
+  $("lead-btn").textContent=unlocked?"Email me my code":"Save my score";
   $("lead-form").style.display=""; $("lead-msg").textContent=""; $("lead-msg").className="msg"; $("code-box").className="code"; $("share-msg").textContent="";
 }
 
@@ -312,20 +312,19 @@ $("lead-form").addEventListener("submit",async e=>{
   let ok=false;
   if(live){
     try{
-      const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-        body:JSON.stringify({name,email,score,correct:`${correct}/${round.length}`,mode,code_unlocked:unlocked?"yes":"no",source:"StarPower Trivia",_subject:"Trivia Signup: StarPower Collective",_template:"table",_captcha:"false"})});
+      const res=await fetch(FORM_ENDPOINT,{method:"POST",
+        body:new URLSearchParams({name,email,score,correct,total:round.length,mode,won:unlocked?"yes":"no",source:"StarPower Trivia"})});
       ok=res.ok;
     }catch(err){ok=false}
   }
   $("lead-btn").disabled=false;
   if(live&&!ok){msg.className="msg err";msg.textContent="That didn't go through. Check your connection and try again.";return}
   f.style.display="none";
-  msg.textContent=live?`Thanks, ${name}! Your score is saved.`:`Preview mode: nothing was sent. On starpowercollective.com this saves ${name}'s score to the StarPower list.`;
-  if(unlocked){$("code-text").textContent=MERCH_CODE;$("code-box").className="code on"}
+  msg.textContent=live?`Thanks, ${name}! Your score is saved.`:`Preview mode: nothing was sent. On starpowercollective.com this saves ${name}'s score and emails winners their code.`;
+  if(unlocked){$("code-box").className="code on"}
 });
 
 async function copy(text,el,done){try{await navigator.clipboard.writeText(text);el.textContent=done}catch(e){el.textContent="Copy this: "+text}}
-$("copy-code").onclick=()=>copy(MERCH_CODE,$("lead-msg"),"Code copied. Use it at checkout.");
 $("share").onclick=()=>copy(`I scored ${score} (${correct}/${round.length}) on the StarPower Trivia Challenge (${mode} mode). Think you know Harlem, soul and hip-hop? https://starpowercollective.com/game/`,$("share-msg"),"Score copied. Paste it in a post or text.");
 $("again").onclick=()=>start(mode);
 $("switch").onclick=()=>start(mode==="easy"?"hard":"easy");
