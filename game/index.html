@@ -7,9 +7,19 @@
 <meta name="description" content="Test your knowledge of Harlem history, soul, hip-hop and the StarPower crew. Play the StarPower Trivia Challenge, unlock a merch code, and share your score.">
 <meta name="theme-color" content="#11172c">
 <link rel="canonical" href="https://starpowercollective.com/game/">
-<meta property="og:title" content="StarPower Trivia Challenge">
-<meta property="og:description" content="Harlem history, soul, hip-hop and StarPower lore. How much do you really know?">
+<meta property="og:title" content="StarPower Trivia Challenge: How much do you love music?">
+<meta property="og:description" content="Harlem history, soul, hip-hop and StarPower lore. Play free and win 10% off StarPower merch.">
 <meta property="og:url" content="https://starpowercollective.com/game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StarPower Collective">
+<meta property="og:image" content="https://starpowercollective.com/images/og-trivia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The StarPower Collective founding crew inside the StarPower star, with the question How Much Do You Love Music? and a Play Free, Win 10% Off button">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StarPower Trivia Challenge: How much do you love music?">
+<meta name="twitter:description" content="Harlem history, soul, hip-hop and StarPower lore. Play free and win 10% off StarPower merch.">
+<meta name="twitter:image" content="https://starpowercollective.com/images/og-trivia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -62,6 +72,7 @@ h2{font-family:var(--heading);font-size:30px;line-height:1.1;margin-bottom:10px}
 .fact{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:0 8px 8px 0;font-size:15px;display:none}
 .fact.on{display:block}
 .fact strong{display:block;margin-bottom:4px}
+.fact-link{display:block;margin-top:8px;font-weight:700;font-size:14px}
 .next{margin-top:18px;display:none}.next.on{display:inline-block}
 .streak{color:var(--gold);font-weight:700}
 /* results */
@@ -116,8 +127,8 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
   <section id="s-start" class="screen on" aria-labelledby="t-start">
     <p class="kicker">StarPower Collective presents</p>
     <h1 id="t-start">The StarPower <em>Trivia</em> Challenge</h1>
-    <p class="lead">Ten questions on Harlem, soul, hip-hop and the StarPower crew. Answer fast for bonus points. Get 7 or more right to unlock a StarPower merch code.</p>
-    <div class="cats"><span>Harlem History</span><span>Soul &amp; R&amp;B</span><span>Hip-Hop</span><span>StarPower Lore</span></div>
+    <p class="lead">Ten questions on Harlem, soul, hip-hop, the StarPower crew and the legends who've been on our show. Answer fast for bonus points. Get 7 or more right to unlock a StarPower merch code.</p>
+    <div class="cats"><span>Harlem History</span><span>Soul &amp; R&amp;B</span><span>Hip-Hop</span><span>StarPower Lore</span><span>StarPower Guests</span></div>
     <div class="modes">
       <button class="mode" data-mode="easy"><b>Easy</b><small>For the whole family. 20 seconds a question.</small></button>
       <button class="mode" data-mode="hard"><b>Hard</b><small>For grown-folk music heads. 15 seconds a question.</small></button>
@@ -275,6 +286,25 @@ const BANK = [
 {lvl:"easy",cat:"StarPower Lore",q:"Which StarPower founder is known as \"Da Creator\"?",a:["Sid W.","Derek B.","Ron J.","Dano B."],f:"Sid handles StarPower's logos, websites and video editing."},
 {lvl:"easy",cat:"StarPower Lore",q:"What are StarPower's free keepsake interviews for families called?",a:["Legacy Recordings","Family Mixtapes","Story Tapes","Memory Lanes"],f:"Every family has a story worth saving. Book a Legacy Recording on the StarPower site."},
 {lvl:"easy",cat:"StarPower Lore",q:"The StarPower crew came up in which Harlem neighborhood?",a:["Da Hill","The Valley","The Heights","Downtown"],f:"Da Hill made the crew who they are."},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Kool Mo Dee helped write hip-hop's early rules as a member of which group?",a:["The Treacherous Three", "The Furious Five", "The Cold Crush Brothers", "The Fearless Four"],f:"On StarPower, he went back even further, to the records that shaped him before he ever picked up a mic.",link:"/interviews/kool-mo-dee/",guest:"Kool Mo Dee"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Inspectah Deck is a member of which legendary group?",a:["Wu-Tang Clan", "Boot Camp Clik", "Gang Starr", "Mobb Deep"],f:"On StarPower, Deck talked about music in a way fans rarely hear: as therapy.",link:"/interviews/inspectah-deck/",guest:"Inspectah Deck"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Reggie Reg is an MC with which early hip-hop crew?",a:["The Crash Crew", "The Treacherous Three", "The Sugarhill Gang", "The Funky Four Plus One"],f:"The crew started with friends from the same Harlem building, most of them friends since kindergarten.",link:"/interviews/reggie-reg/",guest:"Reggie Reg"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Dennis Coffey, the Detroit guitarist, had a gold record with which instrumental?",a:["Scorpio", "Cloud Nine", "Apache", "Theme from Shaft"],f:"He told StarPower it did nothing for a year, until dance clubs picked it up. He says it's been sampled more than 90 times.",link:"/interviews/dennis-coffey/",guest:"Dennis Coffey"},
+{lvl:"easy",cat:"StarPower Guests",q:"On StarPower, which Michael Jackson song did Kool Mo Dee say stopped him cold?",a:["Rock with You", "Billie Jean", "Off the Wall", "Human Nature"],f:"He couldn't believe one record could have street credibility, win pop radio and still work for hip-hop.",link:"/interviews/kool-mo-dee/",guest:"Kool Mo Dee"},
+{lvl:"easy",cat:"StarPower Guests",q:"What was the first record keyboardist Don Blackman bought with his own money?",a:["James Brown, \"Cold Sweat\"", "Sly Stone, \"Dance to the Music\"", "Funkadelic, \"Knee Deep\"", "Stevie Wonder, \"Superstition\""],f:"He grew up in Jamaica, Queens, in a house with jazz on one floor, R&B on another and classical in the basement.",link:"/interviews/don-blackman/",guest:"Don Blackman"},
+{lvl:"easy",cat:"StarPower Guests",q:"Singer and producer Josh Milan told StarPower he grew up in which Brooklyn neighborhood?",a:["Fort Greene", "Bed-Stuy", "Crown Heights", "Brownsville"],f:"He remembered block parties where anyone with two turntables and a mixer could rock the whole street.",link:"/interviews/josh-milan/",guest:"Josh Milan"},
+{lvl:"easy",cat:"StarPower Guests",q:"The first record Boyd Jarvis bought was by a band that lived on the corner of his block. Which band?",a:["Crown Heights Affair", "B.T. Express", "Kool & the Gang", "Brass Construction"],f:"The record was \"Super Rod,\" and he even used it as his graffiti tag.",link:"/interviews/boyd-jarvis/",guest:"Boyd Jarvis"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Doctor Dré co-hosted which TV show with Ed Lover?",a:["Yo! MTV Raps", "Soul Train", "Rap City", "106 & Park"],f:"Doctor Dré and Ed Lover co-hosted it from 1989 to 1995.",link:"/#wall",guest:"Doctor Dré",lt:"See Doctor Dré on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest LA Sunshine rapped alongside Kool Moe Dee in which group?",a:["The Treacherous Three", "The Crash Crew", "The Furious Five", "The Cold Crush Brothers"],f:"That's the same group as fellow StarPower guest Kool Mo Dee.",link:"/#wall",guest:"LA Sunshine",lt:"See LA Sunshine on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Debra Wilson was an original cast member of which sketch comedy show?",a:["MADtv", "In Living Color", "Saturday Night Live", "All That"],f:"She was one of the original eight cast members when the show premiered in 1995.",link:"/#wall",guest:"Debra Wilson",lt:"See Debra Wilson on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest Renee Neufville was half of which '90s R&B duo?",a:["Zhané", "Changing Faces", "Mary Mary", "Kris Kross"],f:"She and Jean Norris met as students at Temple University in Philadelphia.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"Which 1993 party anthem did Renee Neufville's group Zhané make famous?",a:["Hey Mr. D.J.", "Shoop", "Weak", "Before I Let You Go"],f:"It reached No. 6 on the Billboard Hot 100.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"StarPower guest DLB, the \"Microphone Wizard,\" rapped with which Harlem group?",a:["The Fearless Four", "The Treacherous Three", "The Crash Crew", "The Furious Five"],f:"Fellow members Mike C and The Great Peso have been on StarPower too.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"DLB told StarPower the costumes of which band made him see singers as superhero characters?",a:["Parliament-Funkadelic", "Earth, Wind & Fire", "Kiss", "The Jackson 5"],f:"He said he studied the album art for 5 to 10 minutes before he even put the record on.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"Growing up in a Jamaican household, Renee Neufville told StarPower she heard a lot of which music?",a:["Ska and rock steady", "Calypso and soca", "Dancehall and dub", "Gospel and blues"],f:"Saturday mornings meant chores, Mom cooking in the kitchen and music always playing.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"Renee told StarPower that the first time she saw which singer at Radio City, the singer had no shoes on?",a:["Sade", "Erykah Badu", "Lauryn Hill", "Chaka Khan"],f:"Renee said she was stuck from that moment on.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"At 3 or 4 years old, which Bob Marley song did Nkrumah keep begging to hear again?",a:["Lively Up Yourself", "One Love", "Jamming", "Three Little Birds"],f:"He told StarPower it was a big deal: \"You play that again.\"",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"},
+{lvl:"easy",cat:"StarPower Guests",q:"Along with Malcolm X's autobiography, which group started Nkrumah's journey at 12 or 13?",a:["Public Enemy", "Run-DMC", "N.W.A", "Boogie Down Productions"],f:"That journey led him into African culture and, later, his own jewelry business.",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"},
 // ---- HARD ----
 {lvl:"hard",cat:"Harlem History",q:"Which teenager won Apollo Amateur Night in 1934 and became the First Lady of Song?",a:["Ella Fitzgerald","Billie Holiday","Sarah Vaughan","Lena Horne"],f:"Ella planned to dance that night but changed her mind and sang instead."},
 {lvl:"hard",cat:"Harlem History",q:"Who wrote the Duke Ellington theme \"Take the 'A' Train\"?",a:["Billy Strayhorn","Duke Ellington","Count Basie","Cab Calloway"],f:"Strayhorn wrote it in 1939, based on directions to Harlem by subway."},
@@ -299,7 +329,35 @@ const BANK = [
 {lvl:"hard",cat:"StarPower Lore",q:"Which two StarPower founders are brothers?",a:["Derek B. and Dano B.","Sid W. and Ron J.","Ron J. and Keith H.","Dano B. and Sid W."],f:"Family has been at the center of StarPower from day one."},
 {lvl:"hard",cat:"StarPower Lore",q:"What is Ron J.'s StarPower name?",a:["Dast-One","SuperStar","Power","KV"],f:"Ron also produces HarlemWorld Radio."},
 {lvl:"hard",cat:"StarPower Lore",q:"Dano B. is known on StarPower as...",a:["SuperStar","Power","Da Creator","Dast-One"],f:"Derek B. goes by \"Power.\""},
-{lvl:"hard",cat:"StarPower Lore",q:"Keith Herring, StarPower's producer and photographer, goes by...",a:["KV","KH-1","Shutter","Kingpin"],f:"Keith is the fifth founding member and also comes from Da Hill."}
+{lvl:"hard",cat:"StarPower Lore",q:"Keith Herring, StarPower's producer and photographer, goes by...",a:["KV","KH-1","Shutter","Kingpin"],f:"Keith is the fifth founding member and also comes from Da Hill."},
+{lvl:"hard",cat:"StarPower Guests",q:"Inspectah Deck told StarPower his mother wrote something on every one of her 45s. What was it?",a:["Her initials", "The date she bought it", "Her favorite lyric", "A star"],f:"That way everybody in the house knew whose records they were.",link:"/interviews/inspectah-deck/",guest:"Inspectah Deck"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which artist did Inspectah Deck praise for letting the beat ride two minutes before the first lyric?",a:["Curtis Mayfield", "Isaac Hayes", "Barry White", "Marvin Gaye"],f:"Deck said it puts you in a trance, and he brings that same approach to his own rhymes.",link:"/interviews/inspectah-deck/",guest:"Inspectah Deck"},
+{lvl:"hard",cat:"StarPower Guests",q:"Pianist Onaje Allan Gumbs told StarPower that musicians are a lot like who?",a:["Chefs", "Doctors", "Painters", "Preachers"],f:"It starts with the heartbeat, then the melody, and his mission was to serve every course in the world of sound.",link:"/interviews/onaje-allan-gumbs/",guest:"Onaje Allan Gumbs"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which drummer gave Onaje Allan Gumbs his big break by asking him to arrange \"Dark of Light\"?",a:["Norman Connors", "Lenny White", "Max Roach", "Billy Cobham"],f:"It became the title track of the album, and Connors pushed him to take the next step in his career.",link:"/interviews/onaje-allan-gumbs/",guest:"Onaje Allan Gumbs"},
+{lvl:"hard",cat:"StarPower Guests",q:"Don Blackman ended up on stage at the Apollo playing which Funkadelic song with the band?",a:["Knee Deep", "One Nation Under a Groove", "Maggot Brain", "Flash Light"],f:"He'd played it for hours at his cousin's house until his cousin begged him to stop.",link:"/interviews/don-blackman/",guest:"Don Blackman"},
+{lvl:"hard",cat:"StarPower Guests",q:"Dennis Coffey brought a new guitar effect to The Temptations' \"Cloud Nine.\" What was it?",a:["A wah-wah pedal", "A talk box", "A fuzz box", "A whammy bar"],f:"A friend lent him the pedal, and it became the sound of the record.",link:"/interviews/dennis-coffey/",guest:"Dennis Coffey"},
+{lvl:"hard",cat:"StarPower Guests",q:"How old was Dennis Coffey when he played his first recording session?",a:["15", "12", "18", "21"],f:"He got paid $15 a song and heard himself on the radio two weeks later.",link:"/interviews/dennis-coffey/",guest:"Dennis Coffey"},
+{lvl:"hard",cat:"StarPower Guests",q:"Reggie Reg told StarPower that when you're feeling low, you should put on which band?",a:["Earth, Wind & Fire", "The Commodores", "Parliament", "Chic"],f:"He said their music can lift you out of a depressed mood.",link:"/interviews/reggie-reg/",guest:"Reggie Reg"},
+{lvl:"hard",cat:"StarPower Guests",q:"Finish Josh Milan's words from StarPower: \"When I hear music, I hear ___.\"",a:["God", "my mother", "Brooklyn", "freedom"],f:"His parents were church people, so gospel filled the house while the block outside was scratching and rapping.",link:"/interviews/josh-milan/",guest:"Josh Milan"},
+{lvl:"hard",cat:"StarPower Guests",q:"What was Boyd Jarvis's first professional record, released on Prelude?",a:["The Music Got Me", "Let No Man Put Asunder", "Love Is the Message", "Walking on Sunshine"],f:"He and his partner were already playing their instrumentals on WBLS before it came out.",link:"/interviews/boyd-jarvis/",guest:"Boyd Jarvis"},
+{lvl:"hard",cat:"StarPower Guests",q:"Doctor Dré's group Original Concept was one of the first acts signed to which label?",a:["Def Jam", "Sugar Hill", "Tommy Boy", "Profile"],f:"Their only album was 1988's Straight from the Basement of Kooley High!",link:"/#wall",guest:"Doctor Dré",lt:"See Doctor Dré on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which of these was a hit for LA Sunshine's group, the Treacherous Three?",a:["Feel the Heart Beat", "The Message", "Rapper's Delight", "Planet Rock"],f:"They also had a hit with \"Whip It.\"",link:"/#wall",guest:"LA Sunshine",lt:"See LA Sunshine on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"StarPower guest JDL was an original member of which crew, alongside Grandmaster Caz?",a:["The Cold Crush Brothers", "The Fantastic Five", "The Funky Four Plus One", "The Treacherous Three"],f:"Cold Crush was famous for its showmanship and tag-team rhyming.",link:"/#wall",guest:"JDL",lt:"See JDL on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"JDL's crew, the Cold Crush Brothers, famously battled which rival group at Harlem World in 1981?",a:["The Fantastic Five", "The Furious Five", "The Crash Crew", "The Fearless Four"],f:"The Fantastic Five took the $1,000 prize, but a bootleg tape of the battle turned public opinion toward Cold Crush.",link:"/#wall",guest:"JDL",lt:"See JDL on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Debra Wilson is famous for impressions of Whitney Houston and which other star?",a:["Oprah Winfrey", "Diana Ross", "Janet Jackson", "Patti LaBelle"],f:"She was the longest-serving original cast member of MADtv, from 1995 to 2003.",link:"/#wall",guest:"Debra Wilson",lt:"See Debra Wilson on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Renee Neufville toured the world as a vocalist with which trumpeter's RH Factor?",a:["Roy Hargrove", "Wynton Marsalis", "Nicholas Payton", "Terence Blanchard"],f:"Zhané's other hits included \"Groove Thang\" and \"Sending My Love.\"",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"DLB's group was the first rap group signed to a major label. Which one?",a:["Elektra", "Columbia", "Motown", "Atlantic"],f:"Before that, they recorded \"Rockin' It\" for Bobby Robinson's Enjoy Records in Harlem.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"The Fearless Four's 1982 hit \"Rockin' It\" was built on a track by which band?",a:["Kraftwerk", "Yellow Magic Orchestra", "Depeche Mode", "Tangerine Dream"],f:"The song was based on Kraftwerk's \"The Man-Machine.\"",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"DLB told StarPower his family's bike shops were near which Harlem crossroads?",a:["145th Street and Bradhurst", "125th Street and Lenox", "135th Street and Malcolm X", "155th Street and St. Nicholas"],f:"He said the neighborhood is all new condos now.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"DLB remembers joining his group on the same December day the world lost which music legend?",a:["John Lennon", "Bob Marley", "Marvin Gaye", "Elvis Presley"],f:"He told StarPower he joined in December 1980, after proving \"the little dude\" could rhyme.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Finish DLB's words: music \"speaks for my soul when I don't have the courage to ___.\"",a:["speak the words that are on my heart", "sing in front of people", "say goodbye", "write it down"],f:"He came back to that idea several times in his StarPower interview.",link:"/#wall",guest:"DLB",lt:"See DLB on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Renee Neufville wrote the song \"Crush\" while stuck in traffic where?",a:["The Lincoln Tunnel", "The Brooklyn Bridge", "The Holland Tunnel", "The George Washington Bridge"],f:"She had her dictaphone in her lap and never expected the label to pick it up.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Renee told StarPower she's played piano since what age?",a:["5", "10", "3", "13"],f:"She called music her fountain of youth: one of the few things she's done her whole life.",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Finish Renee's words: \"For me, music has been a ___.\"",a:["plane ticket", "best friend", "lifeline", "first love"],f:"\"Through music I've been able to travel the world.\"",link:"/#wall",guest:"Renee Neufville",lt:"See Renee Neufville on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which instrument did Nkrumah start playing in junior high?",a:["Saxophone", "Trumpet", "Drums", "Guitar"],f:"He also played clarinet and flute.",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Nkrumah heard which guitarist in a school locker room and stopped listening to hip-hop for two years?",a:["Jimi Hendrix", "Eddie Hazel", "Prince", "Carlos Santana"],f:"After that came Pink Floyd and Led Zeppelin, too.",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which modern rapper did Nkrumah defend on StarPower as \"straight up African\" for his repetition?",a:["Future", "Drake", "Kendrick Lamar", "Travis Scott"],f:"He compared it to traditional African music, which repeats the same verse again and again.",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"},
+{lvl:"hard",cat:"StarPower Guests",q:"Which HBCU did Nkrumah attend for four years?",a:["Hampton University", "Howard University", "Morehouse College", "Morgan State University"],f:"His first club night out was in Hampton, Virginia, at 18.",link:"/#wall",guest:"Nkrumah Sekou Jennings",lt:"See Nkrumah Sekou Jennings on the StarPower Wall →"}
 ];
 
 /* ========== GAME ========== */
@@ -319,8 +377,10 @@ function start(m){
   const main=shuffle(BANK.filter(q=>q.lvl===m));
   // always include 2 StarPower Lore questions so every round teaches the brand
   const lore=main.filter(q=>q.cat==="StarPower Lore").slice(0,2);
-  const rest=main.filter(q=>!lore.includes(q)).slice(0,PER_ROUND-lore.length);
-  round=shuffle(lore.concat(rest));
+  const guests=main.filter(q=>q.cat==="StarPower Guests").slice(0,2);
+  const picked=lore.concat(guests);
+  const rest=main.filter(q=>q.cat!=="StarPower Lore"&&q.cat!=="StarPower Guests").slice(0,PER_ROUND-picked.length);
+  round=shuffle(picked.concat(rest));
   i=0;score=0;correct=0;streak=0;
   show("s-play"); ask();
 }
@@ -350,6 +410,7 @@ function pick(btn){
   else { if(btn)btn.classList.add("wrong"); streak=0; head=btn?`Not quite. It's ${q.a[0]}.`:`Time's up! It's ${q.a[0]}.`; tone([311,233]); }
   $("sc").textContent=score;
   $("fact").innerHTML=`<strong></strong><span></span>`; $("fact").querySelector("strong").textContent=head; $("fact").querySelector("span").textContent=q.f;
+  if(q.link){const a=document.createElement("a");a.className="fact-link";a.href=q.link;a.target="_blank";a.rel="noopener";a.textContent=q.lt||`Hear ${q.guest}'s StarPower interview →`;$("fact").appendChild(a);}
   $("fact").className="fact on";
   $("next").textContent=i===round.length-1?"See my score":"Next question";
   $("next").className="btn btn-gold next on"; $("next").focus();
