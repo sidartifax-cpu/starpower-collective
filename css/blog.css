@@ -49,3 +49,10 @@
 .blog-card-more { color: var(--gold); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { .blog-card a { transition: none; } .blog-card a:hover { transform: none; } }
+
+/* Featured image */
+.blog-hero { margin: 0 0 2rem; }
+.blog-hero img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(245, 228, 0, .35); }
+@media (min-width: 900px) { .blog-hero { margin-left: -6rem; margin-right: -6rem; } }
+.blog-card a { overflow: hidden; }
+.blog-card-img { display: block; width: calc(100% + 3.5rem); max-width: none; height: auto; margin: -1.75rem -1.75rem .75rem; }
